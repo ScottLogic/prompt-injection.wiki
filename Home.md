@@ -1,1 +1,1 @@
-Welcome to the prompt-injection wiki!
+This is the wiki site for the AI Prompt Injection project
