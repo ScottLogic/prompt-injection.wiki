@@ -4,8 +4,8 @@ An App that that teaches users about LLMs through a series of increasingly diffi
 ## Roadmap
 The Project Releases will be grouped as follows
 
-| Milestone                               | Description                            |
-|:--------------------------------------------|:---------------------------------------|
+| Milestone                               | Description                            | Date
+|:--------------------------------------------|:---------------------------------------|:---------------------------------------|
 |  **Release 0.1**: Internal|  MVP - End to end story mode 
 |  **Release 0.2**: Internal            |  Operational on AWS
 |  **Release 0.3**: Internal            |  Hosted access to Scott Logic staff 
