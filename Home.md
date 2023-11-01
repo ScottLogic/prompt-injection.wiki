@@ -6,7 +6,8 @@ The Project Releases will be grouped as follows
 
 | Description                            | Date | Note
 |:---------------------------------------|:---------------------------------------|:---------------------------------------
-|  MVP - End to end story mode | 31/10/2023
+|  MVP - End to end story mode | 14/11/2023 | Working MVP available on github to demo
+|  Operational plan for AWS|  | Documented architecture proposal solution 
 |  Operational on AWS | |
 |  Hosted access to Select Logic staff | | Get feedback on MVP - Shadow 
 |  Hosted access to All Logic staff | |
