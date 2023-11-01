@@ -1,8 +1,7 @@
 ## Summary
 An App that that teaches users about LLMs through a series of increasingly difficult challenges.
 
-## Roadmap
-The Project Releases will be grouped as follows
+## Roadmap / Milestones
 
 | Description                            | Date | Note
 |:---------------------------------------|:---------------------------------------|:---------------------------------------
@@ -12,5 +11,5 @@ The Project Releases will be grouped as follows
 |  Hosted access to Select Logic staff | | Get feedback on MVP - Shadow 
 |  Hosted access to All Logic staff | |
 |  Share code externally
-|  Controlled access to Hosted App from external users
-|  Public Access to Hosted  App
+|  Controlled access to Hosted App from external users | | This needs to be investigated 
+|  Public Access to Hosted  App | | This needs to be investigated 
