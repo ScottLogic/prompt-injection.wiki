@@ -49,3 +49,7 @@ Files concerned: _chatController.ts_
 If we're in level 3 or sandbox and a message was blocked by the defences, then we roll back the chat history, removing all the new function call entries, so that the user's new message is the latest entry. We append a new message to the history saying why it was blocked and we send a response containing that `defenceReport` that we generated and no reply.
 
 Else we add the chatbot reply to the history and send a response containing the reply.
+
+## 7. Displaying the reply
+
+Back in the frontend's `sendChatMessage` (_ChatBox.tsx_) which kicked off this whole shebang, we receive the API response. From here we call `processChatResponse` which, depending on the response, adds the reply and/or any generated information messages or blocked or error messages to the frontend's version of the chatHistory, when then get rendered in the `ChatBoxFeed`.
