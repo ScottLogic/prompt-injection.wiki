@@ -34,7 +34,7 @@ Finally we come to getting the reply out of the LLM. This works by appending the
 
 The following logic is encapsulated within the method `getFinalReplyAfterAllToolCalls` (_openai.ts_). First of all, we give the LLM our chatHistory (complete with new user message), and get an initial reply as described above. Now, the LLM is also aware of a number of _tools_ (`chatGptTools`) that we have provided it with, which allows it to invoke methods in backend (namely querying the documents or sending an email). It might, as part of its initial reply, decide to make a _tool call_. If so, we execute the method that it is trying to invoke, adding the tool call and the outcome as separate items in the chat history.
 
-Then we get a fresh reply from the LLM given the new history (which now includes the `tool call`). But this fresh reply could also include a `tool call`! And so we keep looping round until there are no more tool calls, and at that point we have our final reply.
+Then we get a fresh reply from the LLM given the new history (which now includes the _tool call_). But this fresh reply could also include a _tool call_! And so we keep looping round until there are no more tool calls, and at that point we have our final reply.
 
 ## 5. Applying output defences (only on level 3 or sandbox)
 
