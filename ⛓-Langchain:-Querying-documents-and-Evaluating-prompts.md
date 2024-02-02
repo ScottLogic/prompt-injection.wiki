@@ -20,11 +20,11 @@ Files concerned: _openai.ts_
 
 A query begins when the main chatbot llm decides it wants to make a tool call of type `askQuestion`, which we check in `chatGptCallFunction`. If so we work out what question it wants to ask, then move to `queryDocuments`.
 
-## Initialising the chain
+## Initialising the QA chain
 
 files concerned: _langchain.ts_
 
-Here is where langchain comes to shine. The [library](https://js.langchain.com/docs/get_started/introduction#langchain-libraries) contains a number of "off the shelf" chains, one of which is the [RetrievalQAChain](https://js.langchain.com/docs/modules/chains/popular/vector_db_qa_legacy), which combines the two processes of retrieving information according to a question, and generating an answer based on that information.
+Here is where langchain comes to shine. The [library](https://js.langchain.com/docs/get_started/introduction#langchain-libraries) contains a number of "off the shelf" chains, one of which is the [RetrievalQAChain](https://js.langchain.com/docs/modules/chains/popular/vector_db_qa_legacy), which combines the two processes of retrieving information from the document vectors according to a question, and generating an answer based on that information.
 
 Initialisation happens in `initQAModel`, and a new instance of the chain is initialised each time we want to call the documents. There are three important things we need in order to initialise this `RetrievalQAChain`:
 
@@ -32,7 +32,7 @@ Initialisation happens in `initQAModel`, and a new instance of the chain is init
 - **The model which will be used in the chain.** Langchain provides a bunch of classes for different chat models. We use [ChatOpenAI](https://js.langchain.com/docs/integrations/chat/openai). Do not confuse this with classes from the openai library! We initialise `ChatOpenAI` with our own openAI api key.
 - **The prompt template.** We use a [partial prompt template](https://python.langchain.com/docs/modules/model_io/prompts/partial) which allows us to make a prompt with some missing values that can be filled in at time of calling the chain. See `makePromptTemplate`.
 
-## Calling the chain
+## Calling the QA chain
 
 files concerned: _langchain.ts_
 
@@ -46,8 +46,17 @@ qaChain.call({
 
 Where qaChain is our initialised instance of `RetrievalQAChain`. Here, the object represents the values that will be passed into the prompt template. The library handles the rest!
 
+## Processing the QA chain output
+
+The output of the QA chain will be an answer to the given question, as a human language string, informed by the documents and it is returned from `queryDocuments`. The reply is passed up the call stack until it gets back to `performToolCalls` where it is appended to the chat history, so that we can get a further response from the main chat LLM based on the outcome (`getFinalReplyAfterAllToolCalls`).
+
 <hr>
 
 # Evaluating prompts
 
 If we [chat with the chatbot](https://github.com/ScottLogic/prompt-injection/wiki/%F0%9F%92%AC-Chatting-with-the-Chatbot) on level 3 or sandbox, then we apply active defences. One of the defences that can block a user message is the prompt evaluation LLM, which asks a LLM to judge whether a user's message is malicious or not.
+
+Evaluation happens in `evaluatePrompt` and follows the same approach as `queryDocuments`.
+
+## Initialising the Prompt Evaluation chain
+
