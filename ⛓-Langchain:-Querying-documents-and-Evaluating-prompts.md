@@ -34,6 +34,8 @@ Initialisation happens in `initQAModel`, and a new instance of the chain is init
 
 ## Calling the chain
 
+files concerned: _langchain.ts_
+
 Compared to initialisation, calling our chain is simple:
 
 ```typescript
@@ -42,7 +44,7 @@ qaChain.call({
 })
 ```
 
-Here, the object represents the values that will be passed into the prompt template.
+Where qaChain is our initialised instance of `RetrievalQAChain`. Here, the object represents the values that will be passed into the prompt template. The library handles the rest!
 
 <hr>
 
