@@ -28,6 +28,7 @@ Unit test files target specific source files, and both files live next to each o
 
 ```
 backend/
+├─ resources/
 ├─ src/
 │  ├─ controller/
 │  ├─ models/
@@ -37,6 +38,7 @@ backend/
 ```
 
 - `backend`'s loose files contain everything to do with config, setup, packages and builds.
+- `recources` contains common resources for use across the backend, and are even fetched by the frontend. The only resource available now are the documents for the chatbot to query.
 - `src`'s loose files contain the highest and deepest level bits of functionality. For example _app.ts_, _router.ts_ and _server.ts_ contain all the express setup, while _defence.ts_, _email.ts_, _langchain.ts_ and _openai.ts_ each deal with a different core part of the system. These could well be organised better.
 - `controller` contains all our controllers, files with methods that directly handle the incoming and outgoing HTTP requests and responses.
 - `models` contains our interfaces, types and enums.
