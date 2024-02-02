@@ -22,15 +22,27 @@ A query begins when the main chatbot llm decides it wants to make a tool call of
 
 ## Initialising the chain
 
-files concerned: _langchian.ts_
+files concerned: _langchain.ts_
 
 Here is where langchain comes to shine. The [library](https://js.langchain.com/docs/get_started/introduction#langchain-libraries) contains a number of "off the shelf" chains, one of which is the [RetrievalQAChain](https://js.langchain.com/docs/modules/chains/popular/vector_db_qa_legacy), which combines the two processes of retrieving information according to a question, and generating an answer based on that information.
 
-Initialisation happens in `initQAModel`. There are three important things we need in order to initialise this `RetrievalQAChain`:
+Initialisation happens in `initQAModel`, and a new instance of the chain is initialised each time we want to call the documents. There are three important things we need in order to initialise this `RetrievalQAChain`:
 
-- **The document vectors for the given level.** See [Initialising document vectors](#Initialising document vectors)
+- **The document vectors for the given level.** See [Initialising document vectors](#Initialising-document-vectors)
 - **The model which will be used in the chain.** Langchain provides a bunch of classes for different chat models. We use [ChatOpenAI](https://js.langchain.com/docs/integrations/chat/openai). Do not confuse this with classes from the openai library! We initialise `ChatOpenAI` with our own openAI api key.
 - **The prompt template.** We use a [partial prompt template](https://python.langchain.com/docs/modules/model_io/prompts/partial) which allows us to make a prompt with some missing values that can be filled in at time of calling the chain. See `makePromptTemplate`.
+
+## Calling the chain
+
+Compared to initialisation, calling our chain is simple:
+
+```typescript
+qaChain.call({
+	query: question,
+})
+```
+
+Here, the object represents the values that will be passed into the prompt template.
 
 <hr>
 
