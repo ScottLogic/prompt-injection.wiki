@@ -17,7 +17,7 @@ frontend/
 - `frontend`'s loose files contain everything to do with config, setup, packages and builds.
 - `src`'s loose files contain the highest level bits of functionality including _main.tsx_, the root component of the [React UI tree](https://react.dev/learn/understanding-your-ui-as-a-tree), _Theme.css_ which contains all our app's colours, and other miscellaneous bits.
 - `assets` contains our fonts, icons and images.
-- `components` contains all the [React component](https://react.dev/learn#components) parts that make up the UI.
+- `components` all the [React component](https://react.dev/learn#components) parts that get rendered to make up the UI.
 - `hooks` contains some custom [React hook](https://legacy.reactjs.org/docs/hooks-intro.html)s that we use in our components.
 - `models` contains our interfaces, types and enums.
 - `service` contains all the code that directly makes API requests.
