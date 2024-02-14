@@ -6,7 +6,7 @@ To get acquainted with the project, the best way is to run and play the game. Fa
 
 ## High level structure
 
-![image](https://github.com/ScottLogic/prompt-injection/assets/118171430/e928aa16-6537-47aa-bf20-1631f0c6b225)
+![image](https://github.com/ScottLogic/prompt-injection/assets/118171430/40cbb224-5902-4f1d-b1be-88617768e722)
 
 handling levels
 - What changes between them?
