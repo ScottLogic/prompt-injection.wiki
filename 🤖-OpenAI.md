@@ -2,7 +2,7 @@
 
 **This page is about how we use the OpenAI library in our project**.
 
-The best way to get familiar with library is to read through the `readme`s in the [source GitHub repository](https://github.com/openai/openai-node). But we will outline just the parts of it that we use in our project.
+The `readme`s in the [source GitHub repository](https://github.com/openai/openai-node) act as documentation for the library, but here we will outline just the parts of it that we use in our project.
 
 # Getting an Answer to a Message
 
