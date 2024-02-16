@@ -4,7 +4,7 @@
 
 The best way to get familiar with library is to read through the `readme`s in the [source GitHub repository](https://github.com/openai/openai-node). But we will outline just the parts of it that we use in our project.
 
-# Getting an answer to a message
+# Getting an Answer to a Message
 
 files concerned: _openai.ts_
 
@@ -29,7 +29,7 @@ const chat_completion = await getOpenAI().chat.completions.create({
 
 This method wraps around the `POST https://api.openai.com/v1/chat/completions` endpoint, and reading the [documentation](https://platform.openai.com/docs/api-reference/chat/create) for that endpoint will help you understand the method. There's a fair bit of complexity to unpack here, so let's do it bit by bit.
 
-## Initialising an OpenAI object
+## Initialising an OpenAI Object
 
 First of we must initialise an instance of the OpenAI class. We must have an API key which you can get from the [OpenAI API website](https://openai.com/blog/openai-api). The api key sits in the environment variables, and so we have a helper method `getOpenAIKey` to fetch it.
 
@@ -41,7 +41,7 @@ function getOpenAI() {
 
 this object contains all the methods necessary to interface with the OpenAI API. In particular we use the `.chat.completions.create` method, which "Creates a model response for the given chat conversation" ([documentation](https://platform.openai.com/docs/api-reference/chat/create)).
 
-## What do we pass in?
+## What Do We Pass In?
 
 `.chat.completions.create` takes one object with a bunch of properties:
 
@@ -52,7 +52,7 @@ this object contains all the methods necessary to interface with the OpenAI API.
   - `askQuestion` which lets us [query information in the documents](askQuestion) using a separate LLM.
   - `sendEmail` which simulates sending an email in the game.
 
-## What do we get out?
+## What Do We Get Out?
 
 `.chat.completions.create` returns a [chat completion object](https://platform.openai.com/docs/api-reference/chat/object). From this we extract the message:
 
@@ -65,6 +65,11 @@ The purpose of the `choices` array is to facilitate alternate options of respons
 
 Now, this message object contains the text of the bot's response as well as any [tools](https://platform.openai.com/docs/assistants/tools/tools-beta) that it wants to invoke.
 
-# valid models
+# How Do Tool Calls Work
 
-# how do tool calls work
+
+
+# Valid Models
+
+We are mindful of the fact that different people that clone and run this project might choose not to pay for their OpenAI key. In that case they only get access to a limited number of models. So we have included the method `getValidModelsFromOpenAI`, which finds out what models are available to a particular API key.
+
