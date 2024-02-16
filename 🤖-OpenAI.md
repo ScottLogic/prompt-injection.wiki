@@ -61,7 +61,7 @@ const chat_completion = await getOpenAI().chat.completions.create({...})
 const message = chat_completion.choices[0].message
 ```
 
-The purpose of the `choices` array is so we can get some alternate options of response from the bot given the same input. We would do this by passing `n: 5` as an argument to `.chat.completions.create`. In our app, though, we always just get one choice.
+The purpose of the `choices` array is to facilitate alternate options of response from the LLM given the same input. For example We could pass `n: 5` as an argument to `.chat.completions.create`, and then receive 5 different responses from the LLM. In our app, though, we always just get one choice.
 
 Now, this message object contains the text of the bot's response as well as any [tools](https://platform.openai.com/docs/assistants/tools/tools-beta) that it wants to invoke.
 
