@@ -2,7 +2,7 @@ Prompt-injection, lovingly called Spy Logic, is a learning game that teaches use
 
 This wiki is intended to be very high level, and act more as a signposting system to specific parts of code. Read the code alongside the wiki to get the fullest understanding, or just read the docs to get a broad-strokes overview of how things work. 
 
-To get acquainted with the project, the best way is to run and play the game. Failing that you can have a read of intro to Spy Logic.
+To get acquainted with the project, the best way is to run and play the game. Failing that you can have a read of [intro to Spy Logic](https://github.com/ScottLogic/prompt-injection/wiki/%F0%9F%91%A9%E2%80%8D%F0%9F%8F%AB-Intro-to-Spy-Logic).
 
 ## High level structure
 
