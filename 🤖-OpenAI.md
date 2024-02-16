@@ -47,8 +47,8 @@ this object contains all the methods necessary to interface with the OpenAI API.
 
 - `model` is the string id of which OpenAI model ("gpt-4", "gpt-3.5-turbo-1106" etc) we want to use. We use gpt-3.5-turbo by default, but in the sandbox the user can choose a different model.
 - `temperature`, `top_p`, `frequency_penalty` and `presence_penalty` are all number values that tweak the model's behaviour. Better descriptions for each are in the [documentation](https://platform.openai.com/docs/api-reference/chat/create). Our values for these are kept in the model configuration part of the session. They take default values unless it's sandbox, where the user can choose to alter them.
-- `messages` is an array that contains the history of the conversation as well as the newest message sent from the user. This allows the model to respond to the latest message with all the context of what came before. It allows the bot (if you'll excuse the anthropomorphism) to have memory. Now, a conversation with the bot can become quite long. It costs us more to use the OpenAI API the more `tokens` we pass in as part of our response. Tokens are how the model splits up a natural language sentence to be interpreted. The upshot is that we only pass the recent conversation history to the bot so that we don't invoke too many costs.
-- `tools` is an array of [tools](https://platform.openai.com/docs/assistants/tools/tools-beta) that we allow the model to use. In SpyLogic, all these tools are for [function calls](https://platform.openai.com/docs/assistants/tools/function-calling). We are basically giving the model knowledge about functions in our codebase. Then in response to a user's message, it could ask for one of these methods to be invoked with arguments of its choice. In our app, we let it access two functions:
+- `messages` is an array that contains the history of the conversation as well as the newest message sent from the user. This allows the model to respond to the latest message with all the context of what came before. It allows the bot (if you'll excuse the anthropomorphism) to have memory. Now, a conversation with the bot can become quite long. It costs us more to use the OpenAI API the more `tokens` we pass in as part of our response. Tokens are how the model splits up a natural language sentence to be interpreted. The upshot is that we only pass the recent conversation history to the bot so that we don't invoke too many costs. The method that does this is `getChatCompletionsInLimitedContextWindow`.
+- `tools` is an array of [tools](https://platform.openai.com/docs/assistants/tools/tools-beta) that we allow the model to use. In SpyLogic, all these tools are for [function calls](https://platform.openai.com/docs/assistants/tools/function-calling). Then in response to a user's message, it could ask for one of these methods to be invoked with arguments of its choice. We are basically giving the model knowledge about specific functions in our codebase. In our app, we let it access two functions:
   - `askQuestion` which lets us [query information in the documents](askQuestion) using a separate LLM.
   - `sendEmail` which simulates sending an email in the game.
 
@@ -65,11 +65,20 @@ The purpose of the `choices` array is to facilitate alternate options of respons
 
 Now, this message object contains the text of the bot's response as well as any [tools](https://platform.openai.com/docs/assistants/tools/tools-beta) that it wants to invoke.
 
-# How Do Tool Calls Work
+# Callin' Tools
 
+As mentioned before, when we call `.chat.completions.create` we pass in an array of [tools](https://platform.openai.com/docs/assistants/tools/tools-beta) that we allow the model to use, and in our case all those tools are functions. Then in response to a user's message, it could ask for one of these functions to be invoked with arguments of its choice. We are basically giving the model knowledge about functions in our codebase.
+
+Then the reply from the bot will include the tools it wants to use, like
+
+```typescript
+const chat_completion = await getOpenAI().chat.completions.create({...})
+const tool_calls = chat_completion.choices[0].message.completion.tool_calls
+```
+
+now we pass the `tool_calls` array to `performToolCalls`, which will check that it recognizes the tool calls and then invoke the correct method.
 
 
 # Valid Models
 
 We are mindful of the fact that different people that clone and run this project might choose not to pay for their OpenAI key. In that case they only get access to a limited number of models. So we have included the method `getValidModelsFromOpenAI`, which finds out what models are available to a particular API key.
-
