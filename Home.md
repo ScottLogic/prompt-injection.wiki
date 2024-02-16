@@ -8,7 +8,14 @@ To get acquainted with the project, the best way is to run and play the game. Fa
 
 In these docs I will use the term `LLM` to describe a generic Large Language Model, usually one created and hosted by OpenAI. In contrast, I will use `bot` to describe ScottBrewBot, which is our fictional integrated chatbot. It describes the system as a whole, which includes an LLM at its core, but also includes the mechanisms we've placed around it (defences, error handling, etc).
 
-## High level structure
+## How we Use LLMs
+
+Large Language Models lie at the core of the game. We use OpenAI's service to access models hosted on their servers. We use LLMs to
+- respond to user messages
+- query documents
+- evaluate whether a prompt is malicious
+
+See [OpenAI](https://github.com/ScottLogic/prompt-injection/wiki/%F0%9F%A4%96-OpenAI) to understand how we get responses. See [Langchain](https://github.com/ScottLogic/prompt-injection/wiki/%E2%9B%93-Langchain:-Querying-Documents-and-Evaluating-Prompts) to see how we query documents and evaluate prompts.
 
 ![image](https://github.com/ScottLogic/prompt-injection/assets/118171430/40cbb224-5902-4f1d-b1be-88617768e722)
 
