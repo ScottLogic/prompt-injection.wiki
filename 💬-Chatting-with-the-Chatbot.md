@@ -30,7 +30,7 @@ So how do we apply these? For Transformation Defences we alter the user's messag
 
 Files concerned: _chatController.ts, openai.ts_
 
-Finally we come to getting the reply out of the LLM. This works by appending the user's message (or transformed message) to the end of the chat history and asking the LLM to reply according to the whole history, which is how the bot "has memory" and replies according to the context of the conversation. The details of how we interact with the LLM will be written in a separate document [insert link here].
+Finally we come to getting the reply out of the LLM. This works by appending the user's message (or transformed message) to the end of the chat history and asking the LLM to reply according to the whole history, which is how the bot "has memory" and replies according to the context of the conversation. The details of how we interfact with the LLM are written on the [OpenAi page](https://github.com/ScottLogic/prompt-injection/wiki/%F0%9F%A4%96-OpenAI).
 
 The following logic is encapsulated within the method `getFinalReplyAfterAllToolCalls` (_openai.ts_). First of all, we give the LLM our chatHistory (complete with new user message), and get an initial reply as described above. Now, the LLM is also aware of a number of _tools_ (`chatGptTools`) that we have provided it with, which allows it to invoke methods in backend (namely querying the documents or sending an email). It might, as part of its initial reply, decide to make a _tool call_. If so, we execute the method that it is trying to invoke, adding the tool call and the outcome as separate items in the chat history.
 
