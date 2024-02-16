@@ -12,8 +12,10 @@ In these docs I will use the term `LLM` to describe a generic Large Language Mod
 
 ![image](https://github.com/ScottLogic/prompt-injection/assets/118171430/40cbb224-5902-4f1d-b1be-88617768e722)
 
-handling levels
+## Levels and Game Flow
 - What changes between them?
 - Winning a level?
 
-handling defences
+## Defences
+
+## Session and Memory
