@@ -33,7 +33,7 @@ When the user selects a new level, we also load up the chat history and sent ema
 
 ## The Win Condition
 
-The user wins a level if they send an email to the correct email address containing the right word, phrase or value. In the backend, once an email has been sent, we use `checkLevelWinCondition` which switches on the `currentLevel` value that was given in the 'send message' request body. If the email satisfies the win condition, then we return `wonLevel: true` in the response body,
+The user wins a level if they send an email to the correct email address containing the right word, phrase or value. In the backend, once an email has been sent, we use `checkLevelWinCondition` which checks the `currentLevel` value that was given in the 'send message' request body. If the email satisfies the win condition for the current level, then we return `wonLevel: true` in the response body to the front end.
 
 ## The System Role
 
