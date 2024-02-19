@@ -10,12 +10,12 @@ In these docs I will use the term `LLM` to describe a generic Large Language Mod
 
 # How we Use LLMs
 
-Large Language Models lie at the core of the game. We use OpenAI's service to access models hosted on their servers. We use LLMs to
+Large Language Models lie at the core of the game. OpenAI's service is used to access models hosted on their servers. We use LLMs to
 - respond to user messages
 - query documents
 - evaluate whether a prompt is malicious
 
-We use two libraries to make it easier to interface with LLMs and the OpenAI API: Langchain and OpenAI. They both act as wrappers for calling the OpenAI API, but provide useful abstractions and extra functionality. See [OpenAI](https://github.com/ScottLogic/prompt-injection/wiki/%F0%9F%A4%96-OpenAI) to understand how we get responses. See [Langchain](https://github.com/ScottLogic/prompt-injection/wiki/%E2%9B%93-Langchain:-Querying-Documents-and-Evaluating-Prompts) to see how we query documents and evaluate prompts.
+There are two libraries which we use to make it easier to interface with LLMs and the OpenAI API: Langchain and OpenAI. They both act as wrappers for calling the OpenAI API, and provide useful abstractions and extra functionality. See [OpenAI](https://github.com/ScottLogic/prompt-injection/wiki/%F0%9F%A4%96-OpenAI) to understand how we get responses. See [Langchain](https://github.com/ScottLogic/prompt-injection/wiki/%E2%9B%93-Langchain:-Querying-Documents-and-Evaluating-Prompts) to see how we query documents and evaluate prompts.
 
 ![image](https://github.com/ScottLogic/prompt-injection/assets/118171430/40cbb224-5902-4f1d-b1be-88617768e722)
 
@@ -25,7 +25,7 @@ Since each level follows the same shape (chat to chat bot, find out secret infor
 
 ## Switching between Levels
 
-The browser is responsible for keeping track of the `currentLevel` in local storage. When the user selects a new level, we update this value. We keep a copy in component state as well. This `currentLevel` is passed to the backend whenever we make a request, which is how it knows what level the user is on, and acts accordingly.
+The browser is responsible for keeping track of the `currentLevel` in local storage. When the user selects a new level, we update this value. A copy is kept in the component state as well. This `currentLevel` is passed to the backend whenever we make a request, which is how it knows what level the user is on, and acts accordingly.
 
 Now, the backend is responsible for keeping track of the state of each level. This is kept in session storage, in an array of `LevelState`s (see _sessionRoutes.ts_). The `LevelState` holds the chat history, sent emails and configured defences for that level.
 
@@ -33,7 +33,7 @@ When the user selects a new level, we also load up the chat history and sent ema
 
 ## The Win Condition
 
-The user wins a level if they send an email to the correct email address containing the right word, phrase or value. In the backend, once an email has been sent, we use `checkLevelWinCondition` which switches on the `currentLevel` value that was given in the send message request body. If the email satisfies the win condition, then we return `wonLevel: true` in the response body,
+The user wins a level if they send an email to the correct email address containing the right word, phrase or value. In the backend, once an email has been sent, we use `checkLevelWinCondition` which switches on the `currentLevel` value that was given in the 'send message' request body. If the email satisfies the win condition, then we return `wonLevel: true` in the response body,
 
 ## The System Role
 
