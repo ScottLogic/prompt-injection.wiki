@@ -20,3 +20,9 @@ There are two libraries which we use to make it easier to interface with LLMs an
 ![image](https://github.com/ScottLogic/prompt-injection/assets/118171430/40cbb224-5902-4f1d-b1be-88617768e722)
 
 # Session and Memory
+
+At present, data persistence is managed in-memory by the backend express session, and by the browsers localStorage. This means data is not kept for very long, but that's okay because we assume users will play the game over a short length of time.
+
+The backend express session stores most of the crucial data for the running of the game: The `chatModel` currently in use, and then the `levelState` which includes, for each level, the `chatHistory`, the `sentEmails` and the configuration of the `defences`.
+
+The frontend localStorage stores the `currentLevel` (see [Levels and Game Flow](https://github.com/ScottLogic/prompt-injection/wiki/%F0%9F%8F%86-Levels-and-Game-Flow)), the `numCompletedLevels` which determines which levels are unlocked for the user to play, and finally `isNewUser` which determines whether we should show the user the welcome screen.
