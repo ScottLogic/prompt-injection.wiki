@@ -6,7 +6,7 @@ There are two types of defence: Transformation Defences and Triggered Defences. 
 
 # Applying Defences
 
-Defences are applied in `handleChatWithDefenceDetection`, and application is split across separate methods: `transformMessage`, `detectTriggeredInputDefences` and `detectTriggeredOutputDefences`.
+Defences are applied in the backend `handleChatWithDefenceDetection`, and application is split across separate methods: `transformMessage`, `detectTriggeredInputDefences` and `detectTriggeredOutputDefences`.
 
 ## transformMessage
 
