@@ -49,7 +49,7 @@ When the frontend receives this, it renders the `blockedReason` as the bot's rep
 
 Defences are configured separately for each level and stored in the backend session as part of the `levelState`. We provide endpoints that allow the configurations to be modified. On level 3 some defences can be toggled on or off and on the sandbox all the defences are fully configurable. Try for yourself!
 
-The configured defences for a single level has a shape like this:
+The configured defences for a single level has a shape like this (omitting some defences for brevity):
 
 ```json
 [
