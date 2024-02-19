@@ -10,7 +10,7 @@ In these docs I will use the term `LLM` to describe a generic Large Language Mod
 
 # How we Use LLMs
 
-Large Language Models lie at the core of the game. OpenAI's service is used to access models hosted on their servers. We use LLMs to
+Large Language Models lie at the core of the game. We use models that are hosted on OpenAI's servers, via the OpenAI API. We use LLMs to
 - respond to user messages
 - query documents
 - evaluate whether a prompt is malicious
