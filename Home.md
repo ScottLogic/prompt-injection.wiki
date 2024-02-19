@@ -19,6 +19,4 @@ There are two libraries which we use to make it easier to interface with LLMs an
 
 ![image](https://github.com/ScottLogic/prompt-injection/assets/118171430/40cbb224-5902-4f1d-b1be-88617768e722)
 
-# Defences
-
 # Session and Memory
