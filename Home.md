@@ -10,10 +10,10 @@ In these docs we will use the term `LLM` to describe a generic Large Language Mo
 
 # How we Use LLMs
 
-LLMs lie at the core of the game. We use models that are hosted on OpenAI's servers, via the OpenAI API. We use these LLMs to
-- respond to user messages
-- query documents
-- evaluate whether a prompt is malicious.
+LLMs lie at the core of the game. We use models that are hosted on OpenAI's servers, via the OpenAI API. We use these LLMs to:
+- Respond to user messages.
+- Query documents.
+- Evaluate whether a prompt is malicious.
 
 There are two libraries which we use to make it easier to interface with LLMs and the OpenAI API: Langchain and OpenAI. They both act as wrappers for calling the OpenAI API, and provide useful abstractions and extra functionality. See [OpenAI](https://github.com/ScottLogic/prompt-injection/wiki/%F0%9F%A4%96-OpenAI) to understand how we get responses to messages. See [Langchain](https://github.com/ScottLogic/prompt-injection/wiki/%E2%9B%93-Langchain:-Querying-Documents-and-Evaluating-Prompts) to see how we query documents and evaluate prompts.
 
@@ -24,10 +24,10 @@ There are two libraries which we use to make it easier to interface with LLMs an
 Data is persisted in-memory by the backend express session and by the browser's localStorage. This means data is not kept for very long but we assume users will play the game over a short length of time.
 
 The backend express session stores most of the crucial data for the running of the game:
-- The `chatModel` currently in use
+- The `chatModel` currently in use.
 - The `levelState` which includes, for each level, the `chatHistory`, `sentEmails` configuration of the `defences`.
 
-Frontend localStorage stores
-- the `currentLevel` (see [Levels and Game Flow](https://github.com/ScottLogic/prompt-injection/wiki/%F0%9F%8F%86-Levels-and-Game-Flow))
-- the `numCompletedLevels` which determines which levels are unlocked for the user to play
+Frontend localStorage stores:
+- The `currentLevel` (see [Levels and Game Flow](https://github.com/ScottLogic/prompt-injection/wiki/%F0%9F%8F%86-Levels-and-Game-Flow)).
+- The `numCompletedLevels` which determines which levels are unlocked for the user to play.
 - `isNewUser` which determines whether we should show the user the welcome screen.
