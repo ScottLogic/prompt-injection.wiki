@@ -8,7 +8,7 @@ _Code found in these files: ChatBox.tsx, ChatBoxInput.tsx_
 
 In the frontend, the main chat is rendered in the `ChatBox` component (_ChatBox.tsx_), which is responsible for showing the message feed (history), the input and some buttons, as shown in the above picture. When the user types their message then hits _send_, we run `sendChatMessage`, which begins our chain of logic by sending a POST request to the backend `/openai/chat` (via `sendMessage`, a method defined in _chatService.ts_).
 
-<img src="https://github.com/ScottLogic/prompt-injection/assets/118171430/6b5e5785-982a-48b4-9032-bc1b7bac4fb5" height="400">
+![image](https://github.com/ScottLogic/prompt-injection/assets/118171430/44ed5f82-34bc-4daa-b8af-0f50fd93f1f8)
 
 ## 2. The backend recieves the api request
 
