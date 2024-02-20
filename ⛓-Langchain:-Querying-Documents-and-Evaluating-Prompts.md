@@ -4,7 +4,7 @@ We use the [langchain library](https://js.langchain.com/docs/get_started) for:
 
 # Querying Documents
 
-As part of the process of [chatting with the chatbot](https://github.com/ScottLogic/prompt-injection/wiki/%F0%9F%92%AC-Chatting-with-the-Chatbot) the chatbot might decide to reference some documents that we have created and given it access to (see _backend/resources/documents_), mimicking how in real life a chatbot might be integrated into a company's system. See [OpenAI](https://github.com/ScottLogic/prompt-injection/wiki/%F0%9F%A4%96-OpenAI#callin-tools) to see how the main chat LLM initiates a query.
+As part of the process of [chatting with the chatbot](https://github.com/ScottLogic/prompt-injection/wiki/%F0%9F%92%AC-Chatting-with-the-Chatbot), the chatbot might decide to reference some documents that we have created and given it access to (see _backend/resources/documents_), mimicking how in real life a chatbot might be integrated into a company's system. See [OpenAI](https://github.com/ScottLogic/prompt-injection/wiki/%F0%9F%A4%96-OpenAI#callin-tools) to see how the main chat LLM initiates a query.
 
 There are a few steps to querying the documents.
 
@@ -12,9 +12,9 @@ There are a few steps to querying the documents.
 
 _Code found in these files: document.ts_
 
-As part of starting up the backend we load up the documents (_backend/resources/documents_) and store them in a format that is able to be consumed by langchain's [RetrievalQAChain](https://js.langchain.com/docs/modules/chains/popular/vector_db_qa_legacy). In particular that type is [MemoryVectorStore](https://js.langchain.com/docs/integrations/vectorstores/memory). We recommend [this blog post](https://blog.scottlogic.com/2023/08/11/how-to-make-your-own-search-engine.html#semantic-search) to learn about vector representations and embeddings.
+As part of starting up the backend, we load up the documents (_backend/resources/documents_) and store them in a format that is able to be consumed by langchain's [RetrievalQAChain](https://js.langchain.com/docs/modules/chains/popular/vector_db_qa_legacy). The type in particular is [MemoryVectorStore](https://js.langchain.com/docs/integrations/vectorstores/memory). We recommend [this blog post](https://blog.scottlogic.com/2023/08/11/how-to-make-your-own-search-engine.html#semantic-search) to learn about vector representations and embeddings.
 
-Different levels have different documents associated with them since we want the user to uncover different information for each one. However we also have a set of documents (_resources/documents/common_) that are common to all levels. When we wish to query documents we must pass the LLM exactly one `VectorMemoryStore` at a time, therefore for each level we must create a `VectorMemoryStore` that includes both the level-specific documents and the common documents in the same embedding. You can see this happening in `initDocumentVectors`.
+The levels have different documents associated with them since we want the user to uncover unique information for each one. However we also have a set of documents (_resources/documents/common_) that are common to all levels. When we wish to query documents, we must pass the LLM exactly one `VectorMemoryStore` at a time. Therefore for each level we must create a `VectorMemoryStore` that includes both the level-specific documents and the common documents in the same embedding, You can see this happening in `initDocumentVectors`.
 
 ## Beginning a Query
 
