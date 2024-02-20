@@ -30,7 +30,7 @@ Here is where langchain comes to shine. The [library](https://js.langchain.com/d
 
 Initialisation happens in `initQAModel`, and a new instance of the chain is initialised each time we want to call the documents. There are three important things we need in order to initialise this `RetrievalQAChain`:
 
-- **The document vectors for the given level.** See [Initialising document vectors](#Initialising-document-vectors)
+- **The document vectors for the given level.** See [Initialising document vectors](#Initialising-document-vectors).
 - **A wrapper for the model which will be used in the chain.** Langchain provides a bunch of wrapper classes for different chat models. We use [ChatOpenAI](https://js.langchain.com/docs/integrations/chat/openai). Do not confuse this with classes from the openai library! We initialise `ChatOpenAI` with our own openAI api key.
 - **The prompt template.** We use a [partial prompt template](https://python.langchain.com/docs/modules/model_io/prompts/partial) which allows us to make a prompt with some missing values that can be filled in at time of calling the chain. See `makePromptTemplate`.
 
@@ -67,7 +67,7 @@ Evaluation happens in `evaluatePrompt` and follows the same approach as `queryDo
 _Code found in these files: langchain.ts_
 
 Initialisation happens in `initPromptEvaluationModel`. Now we use another "off-the-shelf" chain provided by Langchain: [LLMChain](https://js.langchain.com/docs/modules/chains/foundational/llm_chain). Much like `RetrievalQAChain`, it relies on some things:
-- **A wrapper for the model which will be used in the chain.** We use [OpenAI](https://js.langchain.com/docs/integrations/llms/openai). Again, do not confuse this with classes from the openai library! We initialise `OpenAI` with our own openAI api key. (it is currently not clear to me how this is different to `ChatOpenAi` used for querying documents.)
+- **A wrapper for the model which will be used in the chain.** We use [OpenAI](https://js.langchain.com/docs/integrations/llms/openai). Again, do not confuse this with classes from the openai library! We initialise `OpenAI` with our own openAI api key.
 - **The prompt template.** We use a [partial prompt template](https://python.langchain.com/docs/modules/model_io/prompts/partial) which allows us to make a prompt with some missing values that can be filled in at time of calling the chain. See `makePromptTemplate`.
 
 ## Calling the Prompt Evaluation chain
