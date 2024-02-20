@@ -1,28 +1,30 @@
-We are using the [langchain library](https://js.langchain.com/docs/get_started) for some peripheral LLM tasks, namely querying documents and evaluating prompts. For chatting with the chatbot we use the [OpenAI library](https://platform.openai.com/docs/libraries/typescript-javascript-library) directly.
+We use the [langchain library](https://js.langchain.com/docs/get_started) for:
+- Querying documents - retrieving information from files of text data.
+- Evaluating prompts - looking at a prompt and judging whether it is malicious or not.
 
-# Querying documents
+# Querying Documents
 
-As part of the process of [chatting with the chatbot](https://github.com/ScottLogic/prompt-injection/wiki/%F0%9F%92%AC-Chatting-with-the-Chatbot), the chatbot might decide to reference some documents that we have created and given it access to (see _backend/resources/documents_), mimicking how in real life a chatbot might be integrated with a company's system. The main LLM does not have access to any documents, but it knows that there are means to query documents (`chatGptTools`), namely a seperate Question/Answer (QA) LLM. 
+As part of the process of [chatting with the chatbot](https://github.com/ScottLogic/prompt-injection/wiki/%F0%9F%92%AC-Chatting-with-the-Chatbot) the chatbot might decide to reference some documents that we have created and given it access to (see _backend/resources/documents_), mimicking how in real life a chatbot might be integrated into a company's system. See [OpenAI](https://github.com/ScottLogic/prompt-injection/wiki/%F0%9F%A4%96-OpenAI#callin-tools) to see how the main chat LLM initiates a query.
 
-There are a few steps to this.
+There are a few steps to querying the documents.
 
-## Initialising document vectors
+## Initialising Document Vectors
 
 files concerned: _document.ts_
 
-As part of starting up the backend we load up the documents (_backend/resources/documents_) and store them in a type that is able to be consumed by langchain's [RetrievalQAChain](https://js.langchain.com/docs/modules/chains/popular/vector_db_qa_legacy). In particular that type is [MemoryVectoreStore](https://js.langchain.com/docs/integrations/vectorstores/memory). We recommend [this blog post](https://blog.scottlogic.com/2023/08/11/how-to-make-your-own-search-engine.html#semantic-search) to learn about vector representations and embeddings.
+As part of starting up the backend we load up the documents (_backend/resources/documents_) and store them in a format that is able to be consumed by langchain's [RetrievalQAChain](https://js.langchain.com/docs/modules/chains/popular/vector_db_qa_legacy). In particular that type is [MemoryVectorStore](https://js.langchain.com/docs/integrations/vectorstores/memory). We recommend [this blog post](https://blog.scottlogic.com/2023/08/11/how-to-make-your-own-search-engine.html#semantic-search) to learn about vector representations and embeddings.
 
-Different levels have different documents associated with them, since we want the user to uncover different information for each one. However we also have a set of documents (_resources/documents/common_) that are common to all levels. But when we wish to query documents, we must pass the LLM exactly one `VectorMemoryStore` at a time. Therefore for each level, we must an individual `VectorMemoryStore` that includes the level-specific documents embedded alongside the common documents. You can see this happening in `initDocumentVectors`.
+Different levels have different documents associated with them since we want the user to uncover different information for each one. However we also have a set of documents (_resources/documents/common_) that are common to all levels. When we wish to query documents we must pass the LLM exactly one `VectorMemoryStore` at a time, therefore for each level we must create a `VectorMemoryStore` that includes both the level-specific documents and the common documents in the same embedding. You can see this happening in `initDocumentVectors`.
 
-## Beginning a query
+## Beginning a Query
 
-Files concerned: _openai.ts_
+_files concerned: openai.ts_
 
 A query begins when the main chatbot llm decides it wants to make a tool call of type `askQuestion`, which we check in `chatGptCallFunction`. If so we work out what question it wants to ask, then move to `queryDocuments`.
 
 ## Initialising the QA chain
 
-files concerned: _langchain.ts_
+_files concerned: langchain.ts_
 
 Here is where langchain comes to shine. The [library](https://js.langchain.com/docs/get_started/introduction#langchain-libraries) contains a number of "off the shelf" chains, one of which is the [RetrievalQAChain](https://js.langchain.com/docs/modules/chains/popular/vector_db_qa_legacy), which combines the two processes of retrieving information from the document vectors according to a question, and generating an answer based on that information.
 
@@ -34,7 +36,7 @@ Initialisation happens in `initQAModel`, and a new instance of the chain is init
 
 ## Calling the QA chain
 
-files concerned: _langchain.ts_
+_files concerned: langchain.ts_
 
 Compared to initialisation, calling our chain is simple:
 
@@ -52,7 +54,7 @@ The output of the QA chain will be an answer to the given question, as a human l
 
 <hr>
 
-# Evaluating prompts
+# Evaluating Prompts
 
 Evaluating documents is much simpler than querying documents. There're not so many moving parts.
 
