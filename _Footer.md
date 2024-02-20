@@ -1,3 +1,3 @@
-[![Scott Logic Logo](https://scottlogic.cdn.prismic.io/scottlogic/80157ef8-548d-4b98-8fa1-59dec2c21ff0_Scott+Logic+logo+inverted+website+40px+high.svg)](https://www.scottlogic.com/)
+<a href="https://www.scottlogic.com/"><img src='https://images.prismic.io/scottlogic/61a1abd2-46a2-4b88-9871-e0750b13b3d0_Scott+Logic+1200+x+628.png?auto=compress,format' width='300'></img></a>
 
 [blog](https://blog.scottlogic.com/2023/11/03/spy-logic.html)
