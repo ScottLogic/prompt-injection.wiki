@@ -6,7 +6,7 @@ The `readme`s in the [source GitHub repository](https://github.com/openai/openai
 
 # Getting an Answer to a Message
 
-files concerned: _openai.ts_
+_Code found in these files: openai.ts_
 
 See [Chatting with the Chatbot](https://github.com/ScottLogic/prompt-injection/wiki/%F0%9F%92%AC-Chatting-with-the-Chatbot) to get the full story, from the user sending a message to seeing the final response. Here, we cover the small bit of logic that gets the reply using the library.
 
@@ -78,8 +78,7 @@ const chat_completion = await getOpenAI().chat.completions.create({...})
 const tool_calls = chat_completion.choices[0].message.completion.tool_calls
 ```
 
-now we pass the `tool_calls` array to `performToolCalls`, which will check that it recognizes the tool calls and then invoke the correct method.
-
+Now we pass the `tool_calls` array to `performToolCalls`, which will check that it recognizes the tool calls and then invoke the correct method.
 
 # Valid Models
 
