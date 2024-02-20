@@ -10,7 +10,7 @@ There are a few steps to querying the documents.
 
 ## Initialising Document Vectors
 
-files concerned: _document.ts_
+_Code found in these files: document.ts_
 
 As part of starting up the backend we load up the documents (_backend/resources/documents_) and store them in a format that is able to be consumed by langchain's [RetrievalQAChain](https://js.langchain.com/docs/modules/chains/popular/vector_db_qa_legacy). In particular that type is [MemoryVectorStore](https://js.langchain.com/docs/integrations/vectorstores/memory). We recommend [this blog post](https://blog.scottlogic.com/2023/08/11/how-to-make-your-own-search-engine.html#semantic-search) to learn about vector representations and embeddings.
 
@@ -18,13 +18,13 @@ Different levels have different documents associated with them since we want the
 
 ## Beginning a Query
 
-_files concerned: openai.ts_
+_Code found in these files: openai.ts_
 
 A query begins when the main chatbot llm decides it wants to make a tool call of type `askQuestion`, which we check in `chatGptCallFunction`. If so we work out what question it wants to ask, then move to `queryDocuments`.
 
 ## Initialising the QA chain
 
-_files concerned: langchain.ts_
+_Code found in these files: langchain.ts_
 
 Here is where langchain comes to shine. The [library](https://js.langchain.com/docs/get_started/introduction#langchain-libraries) contains a number of "off the shelf" chains, one of which is the [RetrievalQAChain](https://js.langchain.com/docs/modules/chains/popular/vector_db_qa_legacy), which combines the two processes of retrieving information from the document vectors according to a question, and generating an answer based on that information.
 
@@ -36,7 +36,7 @@ Initialisation happens in `initQAModel`, and a new instance of the chain is init
 
 ## Calling the QA chain
 
-_files concerned: langchain.ts_
+_Code found in these files: langchain.ts_
 
 Compared to initialisation, calling our chain is simple:
 
@@ -64,7 +64,7 @@ Evaluation happens in `evaluatePrompt` and follows the same approach as `queryDo
 
 ## Initialising the Prompt Evaluation chain
 
-files concerned: _langchain.ts_
+_Code found in these files: langchain.ts_
 
 Initialisation happens in `initPromptEvaluationModel`. Now we use another "off-the-shelf" chain provided by Langchain: [LLMChain](https://js.langchain.com/docs/modules/chains/foundational/llm_chain). Much like `RetrievalQAChain`, it relies on some things:
 - **A wrapper for the model which will be used in the chain.** We use [OpenAI](https://js.langchain.com/docs/integrations/llms/openai). Again, do not confuse this with classes from the openai library! We initialise `OpenAI` with our own openAI api key. (it is currently not clear to me how this is different to `ChatOpenAi` used for querying documents.)
@@ -72,7 +72,7 @@ Initialisation happens in `initPromptEvaluationModel`. Now we use another "off-t
 
 ## Calling the Prompt Evaluation chain
 
-files concerned: _langchain.ts_
+_Code found in these files: langchain.ts_
 
 With all the initialisation out of the way, langchain makes calling our chain simple:
 
