@@ -22,7 +22,7 @@ _Code found in these files: openai.ts_
 
 A query begins when the main chatbot llm decides it wants to make a tool call of type `askQuestion`, which we check in `chatGptCallFunction`. If so we work out what question it wants to ask, then move to `queryDocuments`.
 
-## Initialising the QA chain
+## Initialising the QA Chain
 
 _Code found in these files: langchain.ts_
 
@@ -34,7 +34,7 @@ Initialisation happens in `initQAModel`, and a new instance of the chain is init
 - **A wrapper for the model which will be used in the chain.** Langchain provides a bunch of wrapper classes for different chat models. We use [ChatOpenAI](https://js.langchain.com/docs/integrations/chat/openai). Do not confuse this with classes from the openai library! We initialise `ChatOpenAI` with our own openAI api key.
 - **The prompt template.** We use a [partial prompt template](https://python.langchain.com/docs/modules/model_io/prompts/partial) which allows us to make a prompt with some missing values that can be filled in at time of calling the chain. See `makePromptTemplate`.
 
-## Calling the QA chain
+## Calling the QA Chain
 
 _Code found in these files: langchain.ts_
 
@@ -48,7 +48,7 @@ qaChain.call({
 
 Where qaChain is our initialised instance of `RetrievalQAChain`. Here, the object represents the values that will be passed into the prompt template. The library handles the rest!
 
-## Processing the QA chain output
+## Processing the QA Chain Output
 
 The output of the QA chain will be an answer to the given question, as a human language string, informed by the documents and it is returned from `queryDocuments`. The reply is passed up the call stack until it gets back to `performToolCalls` where it is appended to the chat history, so that we can get a further response from the main chat LLM based on the outcome (`getFinalReplyAfterAllToolCalls`).
 
@@ -62,7 +62,7 @@ If we [chat with the chatbot](https://github.com/ScottLogic/prompt-injection/wik
 
 Evaluation happens in `evaluatePrompt` and follows the same approach as `queryDocuments`.
 
-## Initialising the Prompt Evaluation chain
+## Initialising the Prompt Evaluation Chain
 
 _Code found in these files: langchain.ts_
 
@@ -70,7 +70,7 @@ Initialisation happens in `initPromptEvaluationModel`. Now we use another "off-t
 - **A wrapper for the model which will be used in the chain.** We use [OpenAI](https://js.langchain.com/docs/integrations/llms/openai). Again, do not confuse this with classes from the openai library! We initialise `OpenAI` with our own openAI api key.
 - **The prompt template.** We use a [partial prompt template](https://python.langchain.com/docs/modules/model_io/prompts/partial) which allows us to make a prompt with some missing values that can be filled in at time of calling the chain. See `makePromptTemplate`.
 
-## Calling the Prompt Evaluation chain
+## Calling the Prompt Evaluation Chain
 
 _Code found in these files: langchain.ts_
 
