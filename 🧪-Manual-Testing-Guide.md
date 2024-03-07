@@ -1,6 +1,6 @@
 When manually testing the app, If it's for a ticket or just regression there are a few points to remember.
 
-If you are testing a ticket which has AC's make sure to do those first so that any bugs relating to the ticket can be logged
+**_If you are testing a ticket which has AC's make sure to do those first so that any bugs relating to the ticket can be logged_**
 
 When it comes to doing regression manual testing on the app the points are:
 * Run through the visual aspects of the app making sure the new changes have not changed anything they were not supposed to 
