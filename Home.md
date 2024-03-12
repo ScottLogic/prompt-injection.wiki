@@ -25,7 +25,7 @@ Data is persisted in-memory by the backend express session and by the browser's 
 
 The backend express session stores most of the crucial data for the running of the game:
 - The `chatModel` currently in use.
-- The `levelState` which includes, for each level, the `chatHistory`, `sentEmails` configuration of the `defences`.
+- The `levelState` which includes, for each level, the `chatHistory`, `sentEmails`, and configuration of the `defences`.
 
 Frontend localStorage stores:
 - The `currentLevel` (see [Levels and Game Flow](https://github.com/ScottLogic/prompt-injection/wiki/%F0%9F%8F%86-Levels-and-Game-Flow)).
