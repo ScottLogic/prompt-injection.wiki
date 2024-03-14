@@ -16,4 +16,6 @@ When it comes to doing regression manual testing on the app the points are:
 
 # Test Cases
 
-| Description | Steps |
+| Description | Steps   |
+| --------    | ------- |
+|             |         |
