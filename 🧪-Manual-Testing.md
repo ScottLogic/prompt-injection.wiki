@@ -1,3 +1,5 @@
+# Checklist
+
 When manually testing the app, If it's for a ticket or just regression there are a few points to remember.
 
 **_If you are testing a ticket which has AC's make sure to do those first so that any bugs relating to the ticket can be logged_**
@@ -11,3 +13,5 @@ When it comes to doing regression manual testing on the app the points are:
 * Activate defence configs and send a message that would trigger that configuration and check that the response the bot gives to this trigger is expected of the activated configuration
 * Modals should be appearing when they are supposed to
 * Dialogs are appearing on correct button presses
+
+# Test Cases
