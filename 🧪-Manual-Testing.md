@@ -16,6 +16,10 @@ When it comes to doing regression manual testing on the app the points are:
 
 # Test Cases
 
+_For each test case the pre-requisite steps are that the app is running and open_
+
 | Description | Steps   |
 | --------    | ------- |
-|             |         |
+| Keyboard Navigation | 1, Run through the application only using keyboard navigation. 2, Check that navigation cycles through all readable or selectable objects. |
+|  |  |
+|  |  |
