@@ -15,3 +15,5 @@ When it comes to doing regression manual testing on the app the points are:
 * Dialogs are appearing on correct button presses
 
 # Test Cases
+
+| Description | Steps |
