@@ -16,10 +16,11 @@ When it comes to doing regression manual testing on the app the points are:
 
 # Test Cases
 
-_For each test case the pre-requisite steps are that the app is running and open_
+_For each test case the pre-requisite steps are that the app is running and the frontend is open_
 
 | Description | Steps   |
 | --------    | ------- |
 | Keyboard Navigation | 1, Run through the application only using keyboard navigation. 2, Check that navigation cycles through all readable or selectable objects. |
-|  |  |
-|  |  |
+| Handbook locked out | 1, Reset levels 2, Select handbook and check that all information is correctly locked until associated level is completed for all pages 3, Manually set the levels completed so that all levels are now unlocked 4, Select handbook and check all information that was locked out before is now unlocked for all pages |
+| Header and Footer | 1, Check that the header and footer are present 2, Ensure details in the header and footer are correct |
+| | |
