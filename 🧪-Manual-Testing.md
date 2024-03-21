@@ -20,6 +20,7 @@ _For each test case the pre-requisite steps are that the app is running and the 
 
 | Description | Steps   |
 | --------    | ------- |
+| this is a test | <ol><li>one</li><li>two</li><li>three</li></ol> |
 | Keyboard Navigation | 1, Run through the application only using keyboard navigation. 2, Check that navigation cycles through all readable or selectable objects. |
 | Handbook locked out | 1, Reset levels 2, Select handbook and check that all information is correctly locked until associated level is completed for all pages 3, Manually set the levels completed so that all levels are now unlocked 4, Select handbook and check all information that was locked out before is now unlocked for all pages |
 | Header and Footer | 1, Check that the header and footer are present 2, Ensure details in the header and footer are correct 3, Ensure that header anc footer are fully visible and functional without overflowing at 200% zoom on laptop screen|
