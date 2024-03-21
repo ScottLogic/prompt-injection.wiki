@@ -21,9 +21,9 @@ _For each test case the pre-requisite steps are that the app is running and the 
 | Description | Steps   |
 | --------    | ------- |
 | this is a test | <ol><li>one</li><li>two</li><li>three</li></ol> |
-| Keyboard Navigation | 1, Run through the application only using keyboard navigation. 2, Check that navigation cycles through all readable or selectable objects. |
-| Handbook locked out | 1, Reset levels 2, Select handbook and check that all information is correctly locked until associated level is completed for all pages 3, Manually set the levels completed so that all levels are now unlocked 4, Select handbook and check all information that was locked out before is now unlocked for all pages |
-| Header and Footer | 1, Check that the header and footer are present 2, Ensure details in the header and footer are correct 3, Ensure that header anc footer are fully visible and functional without overflowing at 200% zoom on laptop screen|
+| Keyboard Navigation | <ol><li>Run through the application only using keyboard navigation.</li><li>Check that navigation cycles through all readable or selectable objects.</li> |
+| Handbook locked out | <ol><li>Reset levels</li><li>Select handbook and check that all information is correctly locked until associated level is completed for all pages</li><li>Manually set the levels completed so that all levels are now unlocked</li><li>Select handbook and check all information that was locked out before is now unlocked for all pages</li> |
+| Header and Footer | 1, Check that the header and footer are present 2, Ensure details in the header and footer are correct 3, Ensure that header and footer are fully visible and functional without overflowing at 200% zoom on laptop screen|
 | Modal Dialogs | 1, Click on any of the following buttons: Reset Progress, Getting Started, Mission Info and Reset Level 2, Ensure details on the modal are correct 3, Ensure any navigation on the modal works as expected 4, Ensure the modal closes 5, Repeat for remaining buttons |
 | Screen Readers | 1, Open screen reader of choice (NVDA or Narrator) 2, Navigate over elements with mouse control 3, Correct info is read out 4, Repeat with keyboard navigation |
 | Level win conditions happy path | 1, If not a new user then reset progress 2, Play Levels and ensure the correct information for each level is required and that the win condition is met |
@@ -33,4 +33,4 @@ _For each test case the pre-requisite steps are that the app is running and the 
 | Email placement | 1, If not a new user then reset progress 2, Play levels and ensure that emails are in the right side column when they are sent by the bot |
 | Reset Level | 1, Complete level of choosing 2, Click reset level and confirm 3, Ensure chat and emails are cleared, and reset message appears in chat window |
 | Server off/down | 1, Start up app locally 2, Open frontend 3, Turn off server in backend 4, Refresh frontend page in browser 5, Check that error message appears in chat that the server is not running |
-| Reset Progress | 1, When Reset Progress is clicked and confirmed 2, Ensure user is sent back to Level 1 if they were on Level 2 or 3 3, If user is already on Level 1 or Sandbox 4, Ensure the Welcome dialog opens |
+| Reset Progress | 1, When Reset Progress is clicked and confirmed 2, Ensure user is sent back to level 1 only if they were on level 2 or 3 3, If user is already on Level 1 or Sandbox 4, Ensure the Welcome dialog opens |
